@@ -119,7 +119,3 @@ Gabriel Moreira Araújo
 
 - GitHub: https://github.com/GabrielMA0
 - LinkedIn: https://www.linkedin.com/in/gabriel-m-araujo/
-
-```
-
-```
