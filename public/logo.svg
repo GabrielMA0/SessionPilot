@@ -1,0 +1,100 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="panelGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A4353" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1B2330" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <filter id="glassBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <filter id="greenGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect
+    x="4"
+    y="4"
+    width="504"
+    height="504"
+    rx="100"
+    fill="#03070D"
+    stroke="#161C25"
+    stroke-width="2"
+  />
+
+  <!-- Back card -->
+  <rect
+    x="90"
+    y="110"
+    width="260"
+    height="230"
+    rx="28"
+    fill="url(#panelGradient)"
+    stroke="#6E7786"
+    stroke-width="3"
+    opacity="0.75"
+  />
+
+  <!-- Middle card -->
+  <rect
+    x="120"
+    y="140"
+    width="260"
+    height="230"
+    rx="28"
+    fill="url(#panelGradient)"
+    stroke="#7C8595"
+    stroke-width="3"
+    opacity="0.85"
+  />
+
+  <!-- Main card -->
+  <rect
+    x="165"
+    y="180"
+    width="280"
+    height="250"
+    rx="26"
+    fill="#02070D"
+    stroke="#9CFF00"
+    stroke-width="5"
+    filter="url(#greenGlow)"
+  />
+
+  <!-- Window dots -->
+  <circle cx="195" cy="200" r="7" fill="#9CFF00"/>
+  <circle cx="220" cy="200" r="7" fill="#9CFF00"/>
+  <circle cx="245" cy="200" r="7" fill="#9CFF00"/>
+
+  <g transform="translate(305 305)">
+  <!-- círculo -->
+  <path
+    d="M80 40
+       A85 85 0 1 1 85 -5"
+    fill="none"
+    stroke="#9CFF00"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+
+  <!-- seta -->
+  <path
+    d="M-45 0
+       L35 -30
+       L6 50
+       L-5 11
+       Z"
+    fill="#9CFF00"
+  />
+</g>
+
+</svg>

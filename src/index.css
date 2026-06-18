@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+.scanline {
+    height: 4px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(83, 252, 24, 0.1),
+        transparent
+    );
+    animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(100vh);
+    }
+}
