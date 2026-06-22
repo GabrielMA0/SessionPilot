@@ -52,7 +52,6 @@ export default function Home() {
         'open-browser',
         dataFormated
       )
-
       console.log(response)
 
 

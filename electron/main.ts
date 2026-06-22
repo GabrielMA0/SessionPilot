@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { ipcMain } from 'electron'
 import { execSync } from 'child_process'
+import fs from 'fs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -34,12 +35,12 @@ function createWindow() {
       'public',
       'logo.png'
     ),
-    fullscreen: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.mjs'),
     },
   })
 
+  win.maximize()
 
   if (VITE_DEV_SERVER_URL) {
 
@@ -77,6 +78,25 @@ app.on('activate', () => {
 app.whenReady().then(createWindow)
 
 type Browser = 'chrome' | 'edge' | 'firefox'
+
+function getBrowserPath(browser: Browser) {
+  const paths = {
+    chrome: [
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'
+    ],
+    edge: [
+      'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+      'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+    ],
+    firefox: [
+      'C:\\Program Files\\Mozilla Firefox\\firefox.exe',
+      'C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe'
+    ]
+  }
+
+  return paths[browser].find(path => fs.existsSync(path))
+}
 
 
 function openMac(
@@ -126,11 +146,6 @@ function openMac(
 }
 
 function openWindows(browser: Browser, urls: string[]) {
-  const executables = {
-    chrome: 'chrome',
-    edge: 'msedge',
-    firefox: 'firefox'
-  }
 
   const flags = {
     chrome: '--incognito',
@@ -138,13 +153,21 @@ function openWindows(browser: Browser, urls: string[]) {
     firefox: '--private-window'
   }
 
+  const browserPath = getBrowserPath(browser)
+
+  if (!browserPath) {
+    throw new Error(`${browser} não encontrado`)
+  }
+
   return spawn(
-    executables[browser],
+    browserPath,
     [flags[browser], ...urls],
     {
       detached: true
     }
   )
+
+  
 }
 
 function openLinux(browser: Browser, urls: string[]) {
@@ -222,26 +245,12 @@ export async function openBrowser(
 
 ipcMain.handle(
   'open-browser',
-  async (_, data) => {
+  async (_, data)=>{
 
-    try {
-
-      return await openBrowser(
-        data.browser,
-        data.urls
-      )
-
-    } catch(error) {
-
-      return {
-        success:false,
-        message:
-          error instanceof Error
-          ? error.message
-          : 'Erro desconhecido'
-      }
-
-    }
+    return await openBrowser(
+      data.browser,
+      data.urls
+    )
 
   }
 )

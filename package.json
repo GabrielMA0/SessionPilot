@@ -1,7 +1,9 @@
 {
   "name": "session-pilot",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Aplicação desktop para abertura de múltiplas abas em sessões anônimas nos navegadores Chrome, Edge e Firefox.",
+  "author": "Gabriel Moreira Araújo",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -39,7 +41,7 @@
   "build": {
     "appId": "com.sessionpilot.app",
     "productName": "SessionPilot",
-    "icon": "build/logo",
+    "icon": "build/icon",
     "directories": {
       "output": "release"
     },
