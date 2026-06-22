@@ -110,21 +110,17 @@ function openMac(
     firefox: 'Firefox'
   }
 
-
   const flags = {
     chrome: '--incognito',
     edge: '--inprivate',
     firefox: '--private-window'
   }
 
-
   const appName = apps[browser]
-
 
   const installedApps = execSync(
     'ls /Applications'
   ).toString()
-
 
   if (!installedApps.includes(`${appName}.app`)) {
 
@@ -133,7 +129,6 @@ function openMac(
     )
 
   }
-
 
   return spawn('open', [
     '-a',
@@ -192,14 +187,14 @@ function openLinux(browser: Browser, urls: string[]) {
   )
 }
 
-export async function openBrowser(
+export function openBrowser(
   browser: Browser,
   urls: string[]
 ): Promise<{
   success: boolean
   message: string
 }> {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     let child: ChildProcess
 
     try {
@@ -238,7 +233,14 @@ export async function openBrowser(
         })
       })
     } catch (error) {
-      reject(error)
+      resolve({
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Erro desconhecido'
+      })
+      
     }
   })
 }
